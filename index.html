@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Paloma Hernández Sánchez</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <style>
         html, body {
             margin: 0;
@@ -14,11 +14,6 @@
             font-family: 'Roboto', sans-serif;
             font-size: 12px !important;
             font-weight: 400;
-            background-image:
-                radial-gradient(rgba(11, 37, 69, 0.07) 1px, transparent 1px),
-                linear-gradient(to right, rgba(11, 37, 69, 0.025) 1px, transparent 1px);
-            background-size: 24px 24px, 96px 96px;
-            background-position: 0 0, 12px 0;
         }
         * {
             font-size: 12px !important;
@@ -26,13 +21,13 @@
             text-decoration: none !important;
             box-sizing: border-box;
         }
-
+        
         /* --- Fondo dinámico para el Hover --- */
         #bg-hover {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
+            top: 0; 
+            left: 0; 
+            width: 100vw; 
             height: 100vh;
             z-index: -1;
             background-size: cover;
@@ -57,77 +52,34 @@
             width: 65%;
             text-align: right;
         }
-
-        .name-row {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .folk-mark {
-            width: 14px;
-            height: 14px;
-            flex-shrink: 0;
-            opacity: 0.75;
-        }
-
         .bio {
             margin-top: 15px;
-            margin-bottom: 36px;
-            line-height: 1.6;
-            opacity: 0.6;
+            margin-bottom: 40px;
+            line-height: 1.5;
+            opacity: 0.5;
         }
         .nav-links {
             display: flex;
             flex-direction: column;
-            gap: 11px;
-            margin-bottom: 38px;
+            gap: 10px;
+            margin-bottom: 40px;
         }
         .nav-links a {
             color: #0b2545;
             cursor: pointer;
-            border-bottom: 1px dashed rgba(11, 37, 69, 0.55) !important;
+            border-bottom: 1px solid #0b2545 !important;
             align-self: flex-start;
             padding-bottom: 2px;
-        }
-        .nav-links a.active::before {
-            content: "thread ";
-            font-style: italic;
-            opacity: 0.55;
-            margin-right: 4px;
         }
         .contact {
             margin-top: 20px;
         }
-
-        .stitch-rule {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 10px;
-            margin: 22px 0;
-            opacity: 0.45;
-            letter-spacing: 0.16em;
-            font-style: italic;
-        }
-        .stitch-rule::before {
-            content: "";
-            width: 64px;
-            height: 1px;
-            background: repeating-linear-gradient(
-                to right,
-                #0b2545 0 5px,
-                transparent 5px 10px
-            );
-        }
-
         .content-panel {
             display: none;
-            line-height: 1.65;
+            line-height: 1.6;
         }
         .content-panel.active {
             display: block;
-            opacity: 0;
-            animation: fadeUp 0.6s ease forwards;
         }
         .split-panel {
             display: flex;
@@ -138,7 +90,7 @@
             flex: 1;
             text-align: right;
         }
-
+        
         /* --- Clases de texto --- */
         .italic-title { font-style: italic !important; }
         .bold-year { font-weight: 700 !important; }
@@ -149,8 +101,6 @@
             cursor: pointer;
             font-style: italic !important;
             display: inline-block;
-            border-bottom: 1px dashed rgba(11, 37, 69, 0.35);
-            padding-bottom: 2px;
         }
         .gallery-wrapper {
             max-height: 0;
@@ -158,7 +108,7 @@
             transition: max-height 0.6s ease-out;
         }
         .gallery-wrapper.open {
-            max-height: 2200px;
+            max-height: 2000px;
             margin-top: 15px;
         }
         .gallery-slides {
@@ -166,9 +116,6 @@
             overflow-x: hidden;
             scroll-behavior: smooth;
             align-items: center;
-            border-top: 1px dashed rgba(11, 37, 69, 0.25);
-            border-bottom: 1px dashed rgba(11, 37, 69, 0.25);
-            padding: 10px 0;
         }
         .gallery-slides img {
             flex: 0 0 100%;
@@ -186,7 +133,6 @@
         }
         .gallery-controls span {
             cursor: pointer;
-            border-bottom: 1px solid rgba(11, 37, 69, 0.5);
         }
 
         /* --- Modal general --- */
@@ -224,6 +170,7 @@
             color: #0b2545;
         }
 
+        /* --- Estilo para la ventana de Textos --- */
         .text-modal-body {
             max-width: 600px;
             width: 85vw;
@@ -235,433 +182,497 @@
         }
 
         .project-info {
-            opacity: 0.58;
+            opacity: 0.5;
             margin-top: 5px;
             margin-bottom: 15px;
             line-height: 1.5;
-            font-style: italic;
         }
 
         /* --- Animación Secuencial de Entrada --- */
-        @keyframes fadeUp {
-            0% { opacity: 0; transform: translateY(8px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeUpBio {
-            0% { opacity: 0; transform: translateY(8px); }
-            100% { opacity: 0.6; transform: translateY(0); }
-        }
-        .left-column > div:nth-child(1) { opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s; }
-        .left-column > div:nth-child(4) { opacity: 0; animation: fadeUpBio 0.8s ease forwards 1.0s; }
-        .left-column > div:nth-child(5) { opacity: 0; animation: fadeUp 0.8s ease forwards 1.4s; }
-        .left-column > div:nth-child(6) { opacity: 0; animation: fadeUp 0.8s ease forwards 2.0s; }
-        .left-column > div:nth-child(3) { opacity: 0; animation: fadeUpBio 0.8s ease forwards 0.6s; }
+            @keyframes fadeUp {
+                0% { opacity: 0; transform: translateY(8px); }
+                100% { opacity: 1; transform: translateY(0); }
+            }
+            
+            /* Animación especial para mantener la sutileza de tu biografía */
+            @keyframes fadeUpBio {
+                0% { opacity: 0; transform: translateY(8px); }
+                100% { opacity: 0.5; transform: translateY(0); }
+            }
+
+            /* Aplicamos la animación normal al nombre, menú y contacto */
+            .left-column > div:nth-child(1) { opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s; }
+            .left-column > div:nth-child(4) { opacity: 0; animation: fadeUp 0.8s ease forwards 1.4s; }
+            .left-column > div:nth-child(5) { opacity: 0; animation: fadeUp 0.8s ease forwards 1.8s; }
+            .left-column > div:nth-child(6) { opacity: 0; animation: fadeUp 0.8s ease forwards 2.2s; }
+            /* Aplicamos la animación sutil a los textos de biografía (hijos 2 y 3) */
+            .left-column > div:nth-child(2) { opacity: 0; animation: fadeUpBio 0.8s ease forwards 0.6s; }
+            .left-column > div:nth-child(3) { opacity: 0; animation: fadeUpBio 0.8s ease forwards 1.0s; }
+
+            /* Paneles de la derecha */
+            .content-panel.active {
+                display: block;
+                opacity: 0;
+                animation: fadeUp 0.6s ease forwards;
+            }
 
         /* --- Adaptación UX para Móviles --- */
+        /* Adaptación para Teléfonos Móviles */
         @media (max-width: 768px) {
-            body { padding: 10px; }
+            
+            /* Ajustes base de contenedor */
+            body { 
+                padding: 10px; /* Un poco de respiro general */
+            }
             .container {
                 flex-direction: column !important;
                 padding: 8vw 6vw;
             }
+            
+            /* Apilamiento de columnas */
             .left-column {
                 width: 100% !important;
                 padding-right: 0;
                 margin-bottom: 40px;
-                position: static !important;
+                position: static !important; /* Quita el sticky para que fluya natural */
                 height: auto !important;
             }
             .right-column {
                 width: 100% !important;
                 text-align: left;
             }
+            
+            /* Divisiones del CV y textos */
             .split-panel {
                 flex-direction: column;
                 gap: 25px;
             }
-            .split-column { text-align: left; }
-            .split-column:empty { display: none; }
-            .stitch-rule { justify-content: flex-start; }
-            .nav-links { gap: 15px; }
-            .nav-links a { padding: 8px 0; }
+            .split-column {
+                text-align: left;
+            }
+            .split-column:empty {
+                display: none;
+            }
+            
+            /* Zonas de toque (Touch Targets) más amplias */
+            .nav-links {
+                gap: 15px;
+            }
+            .nav-links a {
+                padding: 8px 0; /* Área más cómoda para el dedo */
+            }
             .gallery-title {
                 padding: 10px 0;
                 display: block;
-                border-bottom: 1px dashed rgba(11, 37, 69, 0.25) !important;
+                border-bottom: 1px dashed rgba(11, 37, 69, 0.2) !important;
             }
+            
+            /* Controles de galería (Limpios, estética minimalista) */
             .gallery-controls {
                 justify-content: center;
-                gap: 40px;
+                gap: 40px; 
                 margin-top: 15px;
                 margin-bottom: 30px;
             }
             .gallery-controls span {
-                padding: 12px 15px;
-                border-bottom: 1px solid #0b2545;
+                padding: 12px 15px; 
+                border: none;
+                font-weight: normal; 
+                border-bottom: 1px solid #0b2545; 
             }
-            .modal { gap: 0; }
+
+            /* Modal de imágenes en móvil (Botones abajo) */
+            .modal {
+                gap: 0;
+            }
             .modal-content {
                 max-width: 95vw;
-                max-height: 70vh;
-                margin-bottom: 60px;
+                max-height: 70vh; 
+                margin-bottom: 60px; 
             }
-            .close-btn { top: 15px; right: 15px; padding: 15px; z-index: 10000; }
-            .modal-btn {
-                position: absolute;
-                bottom: 25px;
-                top: auto;
-                transform: none;
-                padding: 15px 25px;
-                border-bottom: 1px solid #0b2545;
+            .close-btn {
+                top: 15px;
+                right: 15px;
+                padding: 15px;
+                background: transparent; 
                 z-index: 10000;
             }
-            .modal-btn:nth-child(2) { left: 10vw; }
-            .modal-btn:nth-child(4) { right: 10vw; }
-            #spatial-canvas { height: 50vh !important; }
-        }
+            .modal-btn {
+                position: absolute;
+                bottom: 25px; /* Fijados abajo de la pantalla */
+                top: auto;
+                transform: none;
+                padding: 15px 25px; /* Botones más fáciles de tocar */
+                background: transparent;
+                box-shadow: none;
+                border-radius: 0;
+                border: none;
+                border-bottom: 1px solid #0b2545; /* Tu estilo link constante */
+                z-index: 10000;
+            }
+            .modal-btn:nth-child(2) { /* Botón prev */
+                left: 10vw;
+            }
+            .modal-btn:nth-child(4) { /* Botón next */
+                right: 10vw;
+            }
 
-        /* Fondo de Net-Art Generativo */
-        #net-art-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 1;
-            pointer-events: none;
-            opacity: 0.4;
+            /* Ajuste del Spatial Mode en móvil */
+            #spatial-canvas { 
+                height: 50vh !important; 
+            }
         }
+        /* Fondo de Net-Art Generativo */
+            #net-art-canvas {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                z-index: 1; /* Lo subimos a la capa 1 para que se vea */
+                pointer-events: none; /* Sigue permitiendo hacer clic a través de él sin estorbar */
+                opacity: 0.4; /* Sutil y elegante para que no moleste a la lectura */
+            }
     </style>
 </head>
 <body>
-    <canvas id="net-art-canvas"></canvas>
-    <div class="page-wrapper" style="position: relative; z-index: 2;">
-        <div id="bg-hover"></div>
+<canvas id="net-art-canvas"></canvas>
+ <div class="page-wrapper" style="position: relative; z-index: 2;">
+    <!-- Todo tu código HTML actual (menú, textos, galerías) va aquí -->
 
-        <div class="container">
-            <!-- Left Column -->
-            <div class="left-column">
-                <div class="name-row">
-                    <svg class="folk-mark" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path d="M8 1L10.2 5.8L15 8L10.2 10.2L8 15L5.8 10.2L1 8L5.8 5.8L8 1Z" stroke="#0b2545" stroke-width="1"/>
-                        <circle cx="8" cy="8" r="1.2" fill="#0b2545"/>
-                    </svg>
-                    <span>Paloma Hernández Sánchez</span>
+    <div id="bg-hover"></div>
+
+    <div class="container">
+        <!-- Left Column -->
+        <div class="left-column">
+            <div>Paloma Hernández Sánchez</div>
+            
+            <!-- Selector de Idioma -->
+            <div style="margin-top: 5px; margin-bottom: 25px; font-size: 11px; opacity: 0.6;">
+                <span id="btn-en" onclick="setLang('en')" style="cursor: pointer; border-bottom: 1px solid #0b2545;">en</span> / 
+                <span id="btn-es" onclick="setLang('es')" style="cursor: pointer; border-bottom: none;">es</span>
+            </div>
+            
+            <div class="bio" data-en="silence folded into matter,<br>tracing the edges of time and space." data-es="el silencio plegado en la materia,<br>trazando los bordes del tiempo y el espacio.">
+                silence folded into matter,<br>
+                tracing the edges of time and space.
+            </div>
+
+            <div class="bio" data-en="Visual Artist & Curator" data-es="Artista Visual y Curadora">
+                Visual Artist & Curator
+            </div>
+
+            <div class="nav-links">
+                <a onclick="showPanel('cv')">CV</a>
+                <a onclick="showPanel('projects')" data-en="Projects" data-es="Proyectos">Projects</a>
+                <a onclick="showPanel('last-works')" data-en="Last works" data-es="Últimos trabajos">Last works</a>
+                <a id="install-btn" onclick="toggleSpatialMode()" style="opacity: 0.5; font-style: italic; margin-top: 15px; border-bottom: none !important;" data-en="[ spatial mode ]" data-es="[ modo espacial ]">[ spatial mode ]</a>
+            </div>
+
+            <div class="contact">
+                <span data-en="contact:" data-es="contacto:">contact:</span> 
+                <!-- Correo con Copy to Clipboard en lugar de mailto -->
+                <span id="contact-email" onclick="copyEmail('contact-email')" style="color: #0b2545; cursor: pointer; border-bottom: 1px solid #0b2545;">unpocoarte@gmail.com</span>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="right-column">
+            
+            <div id="cv" class="content-panel" style="position: relative; min-height: 400px;">
+                
+                <div id="cv-container" style="transition: opacity 1s ease;width: 100%;">
+                    <div class="split-panel">
+                        <div class="split-column"></div>
+                        <div class="split-column">
+                            Gallery Assistant, KLEMM´S Galerie, Berlin, 2026<br>
+                            Gallery Assistant, Verena Kerfin Gallery, Berlin, 2026<br>
+                            Exhibition Coordinator , Atelier Canyamelar, Valencia, 2023-2025<br>
+                            Customer Service and Sales Training, Valencia, 2022<br>
+                            Conflict Resolution Training for Middle Management, Valencia, 2022<br>
+                            BFA, Politecnic University of Valencia, 2021-2025<br>
+                            Course in Visual Arts, Espacio REA, Buenos Aires, 2019<br>
+                            <br><br>
+                            -<br><br>
+                            <span class="underlined">solo exhibitions:</span><br>
+                            <span class="bold-year">2026</span><br>
+                            <span class="italic-title">Silencios Compartidos</span>, Atelier Canyamelar, Valencia<br>
+                            <br>
+                            <span class="bold-year">2024</span><br>
+                            <span class="italic-title">TU(n)EL</span>, Polytechnic University of Valencia<br>
+                            <br>
+                            <span class="bold-year">2023</span><br>
+                            <span class="italic-title">Mar Blanco</span>, Atelier Canyamelar, Valencia<br>
+                            <br><br>
+                            <span class="underlined">group exhibitions:</span><br>
+                            <span class="bold-year">2024</span><br>
+                            <span class="italic-title">Buidar Plenant</span>, Riba-roja de Túria, Valencia(<a href="catalogoBuidarPlenant.pdf" target="_blank" style="color: #0b2545; border-bottom: 1px solid #0b2545 !important;">catalog</a>)<br>
+                            <span class="italic-title">Oh! My Bag</span>, Royal University of Bhutan, Bhutan<br>
+                            <span class="italic-title">Oh! My Mind</span>, Thammasat University, Thailand<br>
+                            <br>
+                            <span class="bold-year">2023</span><br>
+                            <span class="italic-title">Cuerpos, un nexo al mundo</span>, Chiva, Valencia<br>
+                            <br><br>
+                            -<br><br>
+                            skills:<br>
+                            custom web coding, adobe creative cloud, spatial thinking & installations, metalwork, ceramics, painting, among others<br>
+                            <br><br>
+                            <div style="opacity: 0.6; font-style: italic; margin-top: 15px;">
+                                * <span data-en="want to dive deeper?" data-es="¿quieres saber más?">want to dive deeper?</span> <span id="cv-email" onclick="copyEmail('cv-email')" style="color: #0b2545; border-bottom: 1px dashed #0b2545 !important; cursor: pointer;" data-en="copy my email to request a detailed cv" data-es="copia mi correo para solicitar el cv detallado">copy my email to request a detailed cv</span>.
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Selector de Idioma -->
-                <div style="margin-top: 5px; margin-bottom: 25px; font-size: 11px; opacity: 0.6;">
-                    <span id="btn-en" onclick="setLang('en')" style="cursor: pointer; border-bottom: 1px solid #0b2545;">en</span> /
-                    <span id="btn-es" onclick="setLang('es')" style="cursor: pointer; border-bottom: none;">es</span>
-                </div>
-
-                <div class="bio" data-en="silence folded into matter,<br>humble threads holding time and room." data-es="el silencio plegado en la materia,<br>hebras humildes sosteniendo el tiempo y el cuarto.">
-                    silence folded into matter,<br>
-                    humble threads holding time and room.
-                </div>
-
-                <div class="bio" data-en="Visual Artist &amp; Curator" data-es="Artista Visual y Curadora">
-                    Visual Artist &amp; Curator
-                </div>
-
-                <div class="nav-links">
-                    <a data-panel="cv" onclick="showPanel('cv')" data-en="ledger / cv" data-es="cuaderno / cv">ledger / cv</a>
-                    <a data-panel="projects" onclick="showPanel('projects')" data-en="commons / projects" data-es="comunes / proyectos">commons / projects</a>
-                    <a data-panel="last-works" onclick="showPanel('last-works')" data-en="field notes / last works" data-es="notas de campo / últimos trabajos">field notes / last works</a>
-                    <a id="install-btn" onclick="toggleSpatialMode()" style="opacity: 0.55; font-style: italic; margin-top: 15px; border-bottom: none !important;" data-en="[ loom mode ]" data-es="[ modo telar ]">[ loom mode ]</a>
-                </div>
-
-                <div class="contact">
-                    <span data-en="letters:" data-es="cartas:">letters:</span>
-                    <span id="contact-email" onclick="copyEmail('contact-email')" style="color: #0b2545; cursor: pointer; border-bottom: 1px dashed #0b2545;">unpocoarte@gmail.com</span>
+                <div id="cv-timeout-banner" style="display: none; opacity: 0; transition: opacity 1.2s ease; position: absolute; top: 20px; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: transparent;">
+                    <div style="font-style: italic; font-size: 13px; line-height: 1.8; color: #0b2545; text-align: center;">
+                        <span data-en="time elapsed. conversation begins elsewhere." data-es="tiempo transcurrido. la conversación continúa en otro lugar.">time elapsed. conversation begins elsewhere.</span><br><br>
+                        <span id="timeout-email" onclick="copyEmail('timeout-email')" style="cursor: pointer; border-bottom: 1px solid #0b2545; font-size: 14px;" data-en="copy my email to request the complete cv" data-es="copia mi correo para solicitar el cv completo">copy my email to request the complete portfolio</span>.
+                    </div>
                 </div>
             </div>
 
-            <!-- Right Column -->
-            <div class="right-column">
-
-                <div id="cv" class="content-panel active" style="position: relative; min-height: 400px;">
-                    <div id="cv-container" style="transition: opacity 1s ease; width: 100%;">
-                        <div class="split-panel">
-                            <div class="split-column"></div>
-                            <div class="split-column">
-                                Gallery Assistant, KLEMM´S Galerie, Berlin, 2026<br>
-                                Gallery Assistant, Verena Kerfin Gallery, Berlin, 2026<br>
-                                Exhibition Coordinator, Atelier Canyamelar, Valencia, 2023 to 2025<br>
-                                Customer Service and Sales Training, Valencia, 2022<br>
-                                Conflict Resolution Training for Middle Management, Valencia, 2022<br>
-                                BFA, Polytechnic University of Valencia, 2021 to 2025<br>
-                                Course in Visual Arts, Espacio REA, Buenos Aires, 2019<br>
-
-                                <div class="stitch-rule">woven</div>
-
-                                <span class="underlined" data-en="solo gatherings:" data-es="encuentros individuales:">solo gatherings:</span><br>
-                                <span class="bold-year">2026</span><br>
-                                <span class="italic-title">Silencios Compartidos</span>, Atelier Canyamelar, Valencia<br>
-                                <br>
-                                <span class="bold-year">2024</span><br>
-                                <span class="italic-title">TU(n)EL</span>, Polytechnic University of Valencia<br>
-                                <br>
-                                <span class="bold-year">2023</span><br>
-                                <span class="italic-title">Mar Blanco</span>, Atelier Canyamelar, Valencia<br>
-
-                                <div class="stitch-rule">shared tables</div>
-
-                                <span class="underlined" data-en="group exhibitions:" data-es="muestras colectivas:">group exhibitions:</span><br>
-                                <span class="bold-year">2024</span><br>
-                                <span class="italic-title">Buidar Plenant</span>, Riba roja de Túria, Valencia (<a href="catalogoBuidarPlenant.pdf" target="_blank" style="color: #0b2545; border-bottom: 1px solid #0b2545 !important;">catalog</a>)<br>
-                                <span class="italic-title">Oh! My Bag</span>, Royal University of Bhutan, Bhutan<br>
-                                <span class="italic-title">Oh! My Mind</span>, Thammasat University, Thailand<br>
-                                <br>
-                                <span class="bold-year">2023</span><br>
-                                <span class="italic-title">Cuerpos, un nexo al mundo</span>, Chiva, Valencia<br>
-
-                                <div class="stitch-rule">tools</div>
-
-                                <span data-en="craft &amp; hands:" data-es="oficio y manos:">craft &amp; hands:</span><br>
-                                hand coded pages, adobe creative cloud, spatial thinking &amp; installations, metalwork, ceramics, painting, among others<br>
-                                <br>
-                                <div style="opacity: 0.6; font-style: italic; margin-top: 15px;">
-                                    * <span data-en="want to dive deeper?" data-es="¿quieres saber más?">want to dive deeper?</span> <span id="cv-email" onclick="copyEmail('cv-email')" style="color: #0b2545; border-bottom: 1px dashed #0b2545 !important; cursor: pointer;" data-en="copy my email to request a detailed cv" data-es="copia mi correo para solicitar el cv detallado">copy my email to request a detailed cv</span>.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="cv-timeout-banner" style="display: none; opacity: 0; transition: opacity 1.2s ease; position: absolute; top: 20px; left: 0; width: 100%; height: 100%; flex-direction: column; justify-content: center; align-items: center; background: transparent;">
-                        <div style="font-style: italic; font-size: 13px; line-height: 1.8; color: #0b2545; text-align: center;">
-                            <span data-en="the candle burned down. conversation continues elsewhere." data-es="se apagó la vela. la conversación sigue en otro lugar.">the candle burned down. conversation continues elsewhere.</span><br><br>
-                            <span id="timeout-email" onclick="copyEmail('timeout-email')" style="cursor: pointer; border-bottom: 1px solid #0b2545; font-size: 14px;" data-en="copy my email to request the complete cv" data-es="copia mi correo para solicitar el cv completo">copy my email to request the complete cv</span>.
-                        </div>
-                    </div>
+           <!-- 2. PANEL DE PROYECTOS -->
+            <div id="projects" class="content-panel">
+                <div style="margin-bottom: 40px;">
+                    ZUMO Cultural Agenda - Founder, Curator & Web Developer, Valencia, 2026<br><br>
+                    <span data-en="An independent cultural platform and agenda born from the need to connect contemporary art with society. ZUMO acts as a bridge to promote local culture, foster active community engagement, and give a visible voice to emerging artists in Valencia." data-es="Una plataforma y agenda cultural independiente nacida de la necesidad de conectar el arte contemporáneo con la sociedad. ZUMO actúa como puente para promover la cultura local, fomentar la participación comunitaria y dar voz a artistas emergentes en Valencia.">An independent cultural platform and agenda born from the need to connect contemporary art with society. ZUMO acts as a bridge to promote local culture, foster active community engagement, and give a visible voice to emerging artists in Valencia.</span><br><br>
+                    <a href="https://www.zumovlc.com" target="_blank" style="color: #0b2545; border-bottom: 1px solid #0b2545 !important;">www.zumovlc.com</a>
                 </div>
 
-                <!-- 2. PANEL DE PROYECTOS -->
-                <div id="projects" class="content-panel">
-                    <div style="margin-bottom: 40px;">
-                        ZUMO Cultural Agenda, Founder, Curator &amp; Web Developer, Valencia, 2026<br><br>
-                        <span data-en="A neighborhood almanac built so local rooms, open calls and first works can find each other without noise. ZUMO keeps a slow calendar for Valencia and gives emerging hands a place on the map." data-es="Un almanaque de barrio hecho para que salas locales, convocatorias y primeras obras se encuentren sin ruido. ZUMO sostiene un calendario lento en Valencia y da sitio en el mapa a quienes empiezan.">A neighborhood almanac built so local rooms, open calls and first works can find each other without noise. ZUMO keeps a slow calendar for Valencia and gives emerging hands a place on the map.</span><br><br>
-                        <a href="https://www.zumovlc.com" target="_blank" style="color: #0b2545; border-bottom: 1px dashed #0b2545 !important;">www.zumovlc.com</a>
-                    </div>
-
-                    <div style="width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 40px;">
-                        <canvas id="tower-canvas" style="width: 260px; height: 320px; cursor: pointer;"></canvas>
-                        <div style="opacity: 0.45; font-style: italic; text-align: center; margin-top: 10px; font-size: 11px; letter-spacing: 0.5px;">
-                            <span data-en="stacking stones for future rooms..." data-es="apilando piedras para futuras salas...">stacking stones for future rooms...</span>
-                        </div>
+                <!-- Mini-juego Arquitectónico -->
+                <div style="width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 40px;">
+                    <canvas id="tower-canvas" style="width: 260px; height: 320px; cursor: pointer;"></canvas>
+                    <div style="opacity: 0.4; font-style: italic; text-align: center; margin-top: 10px; font-size: 11px; letter-spacing: 0.5px;">
+                        <span data-en="building more projects..." data-es="construyendo más proyectos...">building more projects...</span>
                     </div>
                 </div>
+            </div>
 
-                <!-- 3. LAST WORKS -->
-                <div id="last-works" class="content-panel">
-                    <div class="split-panel">
-                        <div class="split-column">
-                            <span class="underlined" data-en="margin notes" data-es="notas al margen">margin notes</span><br><br>
-                            <a href="https://unpocoarte.substack.com/p/nota-al-arte-contemporaneo-en-berlin?r=8of61w&utm_campaign=post-expanded-share&utm_medium=web" target="_blank" data-bg="tunel/2.jpg" style="color: #0b2545; border-bottom: 1px dashed #0b2545 !important; display: inline-block; cursor: pointer;">Arqueologías del tránsito: El sujeto, el margen y la fricción del contexto</a>
-                            <br><br><br>
-                            <a href="https://unpocoarte.substack.com/p/nota-de-instalacion?r=8of61w&utm_campaign=post-expanded-share&utm_medium=web" target="_blank" data-bg="fotografia/2.jpg" style="color: #0b2545; border-bottom: 1px dashed #0b2545 !important; display: inline-block; cursor: pointer;">nota de sala para COPLA</a>
-                            <br><br><br>
-                            <a href="tfg/PHS_Silencios Compartidos Lo invisible y el ser humano  - copia.pdf" target="_blank" data-bg="fotografia/1.jpg" style="color: #0b2545; border-bottom: 1px dashed #0b2545 !important; display: inline-block; cursor: pointer;">Silencios Compartidos: Lo invisible y el ser humano a través del arte</a>
+            <div id="last-works" class="content-panel">
+                <div class="split-panel">
+                    
+                    <!-- Textos -->
+                    <div class="split-column">
+                        <span class="underlined">text</span><br><br>
+                        
+                        <!-- Artículo 1 -->
+                        <a href="https://unpocoarte.substack.com/p/nota-al-arte-contemporaneo-en-berlin?r=8of61w&utm_campaign=post-expanded-share&utm_medium=web" target="_blank" data-bg="tunel/2.jpg" style="color: #0b2545; border-bottom: 1px solid #0b2545 !important; display: inline-block; cursor: pointer;">Arqueologías del tránsito: El sujeto, el margen y la fricción del contexto</a>
+                        <br><br><br>
+                        
+                        <!-- Artículo 2 -->
+                        <a href="https://unpocoarte.substack.com/p/nota-de-instalacion?r=8of61w&utm_campaign=post-expanded-share&utm_medium=web" target="_blank" data-bg="fotografia/2.jpg" style="color: #0b2545; border-bottom: 1px solid #0b2545 !important; display: inline-block; cursor: pointer;">nota de sala para COPLA</a>
+                        <br><br><br>
+                        
+                        <!-- PDF TFG -->
+                        <a href="tfg/PHS_Silencios Compartidos Lo invisible y el ser humano  - copia.pdf" target="_blank" data-bg="fotografia/1.jpg" style="color: #0b2545; border-bottom: 1px solid #0b2545 !important; display: inline-block; cursor: pointer;">Silencios Compartidos: Lo invisible y el ser humano a través del arte</a>
+                    </div>
+                    
+                    <!-- Obras visuales -->
+                    <div class="split-column">
+                        <span class="underlined">others</span><br><br>
+                        
+                        <div onclick="toggleGallery('tunel-wrapper')" class="gallery-title" data-bg="tunel/1.jpg">TU(n)EL</div>
+                        
+                        <div id="tunel-wrapper" class="gallery-wrapper">
+                            <div class="project-info">2024, instalación espacial, dimensiones variables</div>
+                            <div id="tunel-slides" class="gallery-slides">
+                                <img src="tunel/1.jpg" alt="TU(n)EL vista 1" loading="lazy">
+                                <img src="tunel/2.jpg" alt="TU(n)EL vista 2" loading="lazy">
+                                <img src="tunel/3.jpg" alt="TU(n)EL vista 3" loading="lazy">
+                                <img src="tunel/4.jpg" alt="TU(n)EL vista 4" loading="lazy">
+                                <img src="tunel/5.jpg" alt="TU(n)EL vista 5" loading="lazy">
+                                <img src="tunel/6.jpg" alt="TU(n)EL vista 6" loading="lazy">
+                                <img src="tunel/7.jpg" alt="TU(n)EL vista 7" loading="lazy">
+                                <img src="tunel/8.jpg" alt="TU(n)EL vista 8" loading="lazy">
+                                <img src="tunel/9.jpg" alt="TU(n)EL vista 9" loading="lazy">
+                                <img src="tunel/10.jpg" alt="TU(n)EL vista 10" loading="lazy">
+                                <img src="tunel/11.jpg" alt="TU(n)EL vista 11" loading="lazy">
+                                <img src="tunel/12.jpg" alt="TU(n)EL vista 12" loading="lazy">
+                                <img src="tunel/13.jpg" alt="TU(n)EL vista 13" loading="lazy">
+                                <img src="tunel/14.jpg" alt="TU(n)EL vista 14" loading="lazy">
+                                <img src="tunel/15.jpg" alt="TU(n)EL vista 15" loading="lazy">
+                                <img src="tunel/16.jpg" alt="TU(n)EL vista 16" loading="lazy">
+                                <img src="tunel/17.jpg" alt="TU(n)EL vista 17" loading="lazy">
+                                <img src="tunel/18.jpg" alt="TU(n)EL vista 18" loading="lazy">
+                                <img src="tunel/19.jpg" alt="TU(n)EL vista 19" loading="lazy">
+                                <img src="tunel/20.jpg" alt="TU(n)EL vista 20" loading="lazy">
+                                <img src="tunel/21.jpg" alt="TU(n)EL vista 21" loading="lazy">
+                                <img src="tunel/22.jpg" alt="TU(n)EL vista 22" loading="lazy">
+                                <img src="tunel/23.jpg" alt="TU(n)EL vista 23" loading="lazy">
+                                <img src="tunel/24.jpg" alt="TU(n)EL vista 24" loading="lazy">
+                                <img src="tunel/25.jpg" alt="TU(n)EL vista 25" loading="lazy">
+                            </div>
+                            <div class="gallery-controls">
+                                <span onclick="slideGallery('tunel-slides', -1)">prev</span> 
+                                <span onclick="slideGallery('tunel-slides', 1)">next</span>
+                            </div>
+                        </div>
+                        <br><br>
+
+                        <!-- Proyecto: ni de aca ni de alla -->
+                       
+                        <div onclick="toggleGallery('nideaca-wrapper')" class="gallery-title" data-bg="ni de aca ni de alla/0.jpg">ni de acá ni de allá</div>
+                        <div id="nideaca-wrapper" class="gallery-wrapper">
+                            <div class="project-info">2025, inkjet print on paper, 29.7×42 cm</div>
+                            <div id="nideaca-slides" class="gallery-slides">
+                                <img src="ni de aca ni de alla/0.jpg" alt="ni de aca ni de alla 0" loading="lazy">
+                                <img src="ni de aca ni de alla/1.jpg" alt="ni de aca ni de alla 1" loading="lazy">
+                                <img src="ni de aca ni de alla/2.jpg" alt="ni de aca ni de alla 2" loading="lazy">
+                                <img src="ni de aca ni de alla/3.jpg" alt="ni de aca ni de alla 3" loading="lazy">
+                                <img src="ni de aca ni de alla/4.jpg" alt="ni de aca ni de alla 4" loading="lazy">
+                                <img src="ni de aca ni de alla/5.jpg" alt="ni de aca ni de alla 5" loading="lazy">
+                                <img src="ni de aca ni de alla/6.jpg" alt="ni de aca ni de alla 6" loading="lazy">
+                            </div>
+                            <div class="gallery-controls">
+                                <span onclick="slideGallery('nideaca-slides', -1)">prev</span> 
+                                <span onclick="slideGallery('nideaca-slides', 1)">next</span>
+                            </div>
+                        </div>
+                        <br><br>
+                        <div onclick="toggleGallery('silencios-wrapper')" class="gallery-title" data-bg="fotografia/1.jpg">dentro</div>
+                        
+                        <div id="silencios-wrapper" class="gallery-wrapper">
+                            <div class="project-info">2024, inkjet print on paper, 29.7×42 cm</div>
+                            <div id="silencios-slides" class="gallery-slides">
+                                <img src="fotografia/1.jpg" alt="Silencios Compartidos vista 1" loading="lazy">
+                                <img src="fotografia/2.jpg" alt="Silencios Compartidos vista 2" loading="lazy">
+                                <img src="fotografia/4.jpg" alt="Silencios Compartidos vista 4" loading="lazy">
+                                <img src="fotografia/5.jpg" alt="Silencios Compartidos vista 5" loading="lazy">
+                                <img src="fotografia/6.jpg" alt="Silencios Compartidos vista 6" loading="lazy">
+                                <img src="fotografia/7.jpg" alt="Silencios Compartidos vista 7" loading="lazy">
+                                <img src="fotografia/8.jpg" alt="Silencios Compartidos vista 8" loading="lazy">
+                                <img src="fotografia/9.jpg" alt="Silencios Compartidos vista 9" loading="lazy">
+                            </div>
+                            <div class="gallery-controls">
+                                <span onclick="slideGallery('silencios-slides', -1)">prev</span> 
+                                <span onclick="slideGallery('silencios-slides', 1)">next</span>
+                            </div>
+                        </div>
+                        <br><br>
+                        <div onclick="toggleGallery('interferencias-wrapper')" class="gallery-title" data-bg="interferencias/PalomaHernandez_Interferencias_2025_oleo sobre lienzo_24x33cm.jpg">interferencias</div>
+                        
+                        <div id="interferencias-wrapper" class="gallery-wrapper">
+                            <div class="project-info">2025, oil on canvas, 24 x 33 cm</div>
+                            <div id="interferencias-slides" class="gallery-slides">
+                                <img src="interferencias/PalomaHernandez_Interferencias_2025_oleo sobre lienzo_24x33cm.jpg" alt="Interferencias vista 1" loading="lazy">
+                                <img src="interferencias/PalomaHernandez_Interferencias_2025_oleo sobre lienzo_24x33cm_1.jpg" alt="Interferencias vista 2" loading="lazy">
+                                <img src="interferencias/PalomaHernandez_Interferencias_2025_oleo sobre lienzo_24x33cm_2.jpg" alt="Interferencias vista 3" loading="lazy">
+                                <img src="interferencias/PalomaHernandez_Interferencias_2025_oleo sobre lienzo_24x33cm_3.jpg" alt="Interferencias vista 4" loading="lazy">
+                                <img src="interferencias/PalomaHernandez_Interferencias_2025_oleo sobre lienzo_24x33cm_4.jpg" alt="Interferencias vista 5" loading="lazy">
+                                <img src="interferencias/PalomaHernandez_Interferencias_2025_oleo sobre lienzo_24x33cm_5.jpg" alt="Interferencias vista 6" loading="lazy">
+                                <img src="interferencias/PalomaHernandez_Interferencias_2025_oleo sobre lienzo_24x33cm_6.jpg" alt="Interferencias vista 7" loading="lazy">
+                            </div>
+                            <div class="gallery-controls">
+                                <span onclick="slideGallery('interferencias-slides', -1)">prev</span> 
+                                <span onclick="slideGallery('interferencias-slides', 1)">next</span>
+                            </div>
+                        </div>
+                        <br><br>
+                        <div onclick="toggleGallery('topologia-wrapper')" class="gallery-title" data-bg="topologia del vinculo/PalomaHernandez_TopologiaDelVinculo_ceramica (1).jpg">topología del vínculo</div>
+                        
+                        <div id="topologia-wrapper" class="gallery-wrapper">
+                            <div class="project-info">2025, installation, variable dimensions</div>
+                            <div id="topologia-slides" class="gallery-slides">
+                                <img src="topologia del vinculo/PalomaHernandez_TopologiaDelVinculo_ceramica (1).JPG" alt="Topología del vínculo vista 1" loading="lazy">
+                                <img src="topologia del vinculo/PalomaHernandez_TopologiaDelVinculo_ceramica (2).JPG" alt="Topología del vínculo vista 2" loading="lazy">
+                                <img src="topologia del vinculo/PalomaHernandez_TopologiaDelVinculo_ceramica (3).JPG" alt="Topología del vínculo vista 3" loading="lazy">
+                                <img src="topologia del vinculo/PalomaHernandez_TopologiaDelVinculo_ceramica (4).JPG" alt="Topología del vínculo vista 4" loading="lazy">
+                            </div>
+                            <div class="gallery-controls">
+                                <span onclick="slideGallery('topologia-slides', -1)">prev</span> 
+                                <span onclick="slideGallery('topologia-slides', 1)">next</span>
+                            </div>
+                        </div>
+                        <br><br>
+                        <div onclick="toggleGallery('mitosis-wrapper')" class="gallery-title" data-bg="Mitosis II/PalomaHernandez_Mitosis II.jpg">Mitosis II</div>
+                        <div id="mitosis-wrapper" class="gallery-wrapper">
+                            <div class="project-info">2025, cast brass</div>
+                            <div id="mitosis-slides" class="gallery-slides">
+                                <img src="Mitosis II/PalomaHernandez_Mitosis II.jpg" alt="Mitosis II" loading="lazy">
+                                <img src="Mitosis II/PalomaHernandez_Mitosis II_2.JPG" alt="Mitosis II" loading="lazy">
+                                <img src="Mitosis II/PalomaHernandez_Mitosis II_3.JPG" alt="Mitosis II" loading="lazy">
+                                <img src="Mitosis II/PalomaHernandez_Mitosis II_4.JPG" alt="Mitosis II" loading="lazy">
+                                <img src="Mitosis II/PalomaHernandez_Mitosis II_5.JPG" alt="Mitosis II" loading="lazy">
+                            </div>
+                            <div class="gallery-controls">
+                                <span onclick="slideGallery('mitosis-slides', -1)">prev</span> 
+                                <span onclick="slideGallery('mitosis-slides', 1)">next</span>
+                            </div>
+                        </div>
+                        <!-- Proyecto: more cast brass -->
+                        <br><br>
+                        <div onclick="toggleGallery('brass-wrapper')" class="gallery-title" data-bg="fundicion/PHS_GOTA.JPEG">more cast brass</div>
+                        
+                        <div id="brass-wrapper" class="gallery-wrapper">
+                            <div id="brass-slides" class="gallery-slides">
+                                <img src="fundicion/PHS_gota.jpeg" alt="more cast brass gota">
+                                <img src="fundicion/PHS_linea.jpeg" alt="more cast brass linea">
+                            </div>
+                            <div class="gallery-controls">
+                                <span onclick="slideGallery('brass-slides', -1)">prev</span> 
+                                <span onclick="slideGallery('brass-slides', 1)">next</span>
+                            </div>
                         </div>
 
-                        <div class="split-column">
-                            <span class="underlined" data-en="objects &amp; studies" data-es="piezas y estudios">objects &amp; studies</span><br><br>
-
-                            <div onclick="toggleGallery('tunel-wrapper')" class="gallery-title" data-bg="tunel/1.jpg">TU(n)EL</div>
-                            <div id="tunel-wrapper" class="gallery-wrapper">
-                                <div class="project-info">2024, instalación espacial, dimensiones variables</div>
-                                <div id="tunel-slides" class="gallery-slides">
-                                    <img src="tunel/1.jpg" alt="TU(n)EL vista 1" loading="lazy">
-                                    <img src="tunel/2.jpg" alt="TU(n)EL vista 2" loading="lazy">
-                                    <img src="tunel/3.jpg" alt="TU(n)EL vista 3" loading="lazy">
-                                    <img src="tunel/4.jpg" alt="TU(n)EL vista 4" loading="lazy">
-                                    <img src="tunel/5.jpg" alt="TU(n)EL vista 5" loading="lazy">
-                                    <img src="tunel/6.jpg" alt="TU(n)EL vista 6" loading="lazy">
-                                    <img src="tunel/7.jpg" alt="TU(n)EL vista 7" loading="lazy">
-                                    <img src="tunel/8.jpg" alt="TU(n)EL vista 8" loading="lazy">
-                                    <img src="tunel/9.jpg" alt="TU(n)EL vista 9" loading="lazy">
-                                    <img src="tunel/10.jpg" alt="TU(n)EL vista 10" loading="lazy">
-                                    <img src="tunel/11.jpg" alt="TU(n)EL vista 11" loading="lazy">
-                                    <img src="tunel/12.jpg" alt="TU(n)EL vista 12" loading="lazy">
-                                    <img src="tunel/13.jpg" alt="TU(n)EL vista 13" loading="lazy">
-                                    <img src="tunel/14.jpg" alt="TU(n)EL vista 14" loading="lazy">
-                                    <img src="tunel/15.jpg" alt="TU(n)EL vista 15" loading="lazy">
-                                    <img src="tunel/16.jpg" alt="TU(n)EL vista 16" loading="lazy">
-                                    <img src="tunel/17.jpg" alt="TU(n)EL vista 17" loading="lazy">
-                                    <img src="tunel/18.jpg" alt="TU(n)EL vista 18" loading="lazy">
-                                    <img src="tunel/19.jpg" alt="TU(n)EL vista 19" loading="lazy">
-                                    <img src="tunel/20.jpg" alt="TU(n)EL vista 20" loading="lazy">
-                                    <img src="tunel/21.jpg" alt="TU(n)EL vista 21" loading="lazy">
-                                    <img src="tunel/22.jpg" alt="TU(n)EL vista 22" loading="lazy">
-                                    <img src="tunel/23.jpg" alt="TU(n)EL vista 23" loading="lazy">
-                                    <img src="tunel/24.jpg" alt="TU(n)EL vista 24" loading="lazy">
-                                    <img src="tunel/25.jpg" alt="TU(n)EL vista 25" loading="lazy">
-                                </div>
-                                <div class="gallery-controls">
-                                    <span onclick="slideGallery('tunel-slides', -1)">prev</span>
-                                    <span onclick="slideGallery('tunel-slides', 1)">next</span>
-                                </div>
+                        <!-- Proyecto: more paintings -->
+                        <br><br>
+                        <div onclick="toggleGallery('paintings-wrapper')" class="gallery-title" data-bg="pintura/PHS_anjie.jpg">more paintings</div>
+                        
+                        <div id="paintings-wrapper" class="gallery-wrapper">
+                            <div id="paintings-slides" class="gallery-slides">
+                                <img src="pintura/PHS_serpiente.JPG" alt="PHS serpiente" loading="lazy">
+                                <img src="pintura/PHS_vegetariana.jpg" alt="PHS vegetariana" loading="lazy">
+                                <img src="pintura/PHS_mama.jpg" alt="PHS mama" loading="lazy">
+                                <img src="pintura/PHS_mama_detalle.jpg" alt="PHS mama detalle" loading="lazy">
+                                <img src="pintura/PHS_mama_detalle_2.jpg" alt="PHS mama detalle 2" loading="lazy">
+                                <img src="pintura/PHS_anjie.jpg" alt="PHS anjie" loading="lazy">
+                                <img src="pintura/PHS_anjie_detalle (2).jpg" alt="PHS anjie detalle 2" loading="lazy">
+                                <img src="pintura/PHS_anjie_detalle.jpg" alt="PHS anjie detalle" loading="lazy">
+                                <img src="pintura/PHS_mani.jpg" alt="PHS mani" loading="lazy">
+                                <img src="pintura/PHS_mani_detalle.jpg" alt="PHS mani detalle" loading="lazy">
+                                <img src="pintura/PHS_niña (2).jpg" alt="PHS niña 2" loading="lazy">
+                                <img src="pintura/PHS_niña.jpg" alt="PHS niña" loading="lazy">
+                                <img src="pintura/PHS_papa (2).jpg" alt="PHS papa 2" loading="lazy">
+                                <img src="pintura/PHS_papa_detalle (2).jpg" alt="PHS papa detalle 2" loading="lazy">
+                                <img src="pintura/PHS_papa_detalle.jpg" alt="PHS papa detalle" loading="lazy">
+                                <img src="pintura/PHS_pareja (2).jpg" alt="PHS pareja 2" loading="lazy">
+                                <img src="pintura/PHS_pareja.jpg" alt="PHS pareja" loading="lazy">
+                                <img src="pintura/PHS_piel (2).jpg" alt="PHS piel 2" loading="lazy">
+                                <img src="pintura/PHS_Piel.jpg" alt="PHS Piel" loading="lazy">
                             </div>
-                            <br><br>
-
-                            <div onclick="toggleGallery('nideaca-wrapper')" class="gallery-title" data-bg="ni de aca ni de alla/0.jpg">ni de acá ni de allá</div>
-                            <div id="nideaca-wrapper" class="gallery-wrapper">
-                                <div class="project-info">2025, inkjet print on paper, 29.7×42 cm</div>
-                                <div id="nideaca-slides" class="gallery-slides">
-                                    <img src="ni de aca ni de alla/0.jpg" alt="ni de aca ni de alla 0" loading="lazy">
-                                    <img src="ni de aca ni de alla/1.jpg" alt="ni de aca ni de alla 1" loading="lazy">
-                                    <img src="ni de aca ni de alla/2.jpg" alt="ni de aca ni de alla 2" loading="lazy">
-                                    <img src="ni de aca ni de alla/3.jpg" alt="ni de aca ni de alla 3" loading="lazy">
-                                    <img src="ni de aca ni de alla/4.jpg" alt="ni de aca ni de alla 4" loading="lazy">
-                                    <img src="ni de aca ni de alla/5.jpg" alt="ni de aca ni de alla 5" loading="lazy">
-                                    <img src="ni de aca ni de alla/6.jpg" alt="ni de aca ni de alla 6" loading="lazy">
-                                </div>
-                                <div class="gallery-controls">
-                                    <span onclick="slideGallery('nideaca-slides', -1)">prev</span>
-                                    <span onclick="slideGallery('nideaca-slides', 1)">next</span>
-                                </div>
-                            </div>
-                            <br><br>
-
-                            <div onclick="toggleGallery('silencios-wrapper')" class="gallery-title" data-bg="fotografia/1.jpg">dentro</div>
-                            <div id="silencios-wrapper" class="gallery-wrapper">
-                                <div class="project-info">2024, inkjet print on paper, 29.7×42 cm</div>
-                                <div id="silencios-slides" class="gallery-slides">
-                                    <img src="fotografia/1.jpg" alt="Silencios Compartidos vista 1" loading="lazy">
-                                    <img src="fotografia/2.jpg" alt="Silencios Compartidos vista 2" loading="lazy">
-                                    <img src="fotografia/4.jpg" alt="Silencios Compartidos vista 4" loading="lazy">
-                                    <img src="fotografia/5.jpg" alt="Silencios Compartidos vista 5" loading="lazy">
-                                    <img src="fotografia/6.jpg" alt="Silencios Compartidos vista 6" loading="lazy">
-                                    <img src="fotografia/7.jpg" alt="Silencios Compartidos vista 7" loading="lazy">
-                                    <img src="fotografia/8.jpg" alt="Silencios Compartidos vista 8" loading="lazy">
-                                    <img src="fotografia/9.jpg" alt="Silencios Compartidos vista 9" loading="lazy">
-                                </div>
-                                <div class="gallery-controls">
-                                    <span onclick="slideGallery('silencios-slides', -1)">prev</span>
-                                    <span onclick="slideGallery('silencios-slides', 1)">next</span>
-                                </div>
-                            </div>
-                            <br><br>
-
-                            <div onclick="toggleGallery('interferencias-wrapper')" class="gallery-title" data-bg="interferencias/PalomaHernandez_Interferencias_2025_oleo sobre lienzo_24x33cm.jpg">interferencias</div>
-                            <div id="interferencias-wrapper" class="gallery-wrapper">
-                                <div class="project-info">2025, oil on canvas, 24 x 33 cm</div>
-                                <div id="interferencias-slides" class="gallery-slides">
-                                    <img src="interferencias/PalomaHernandez_Interferencias_2025_oleo sobre lienzo_24x33cm.jpg" alt="Interferencias vista 1" loading="lazy">
-                                    <img src="interferencias/PalomaHernandez_Interferencias_2025_oleo sobre lienzo_24x33cm_1.jpg" alt="Interferencias vista 2" loading="lazy">
-                                    <img src="interferencias/PalomaHernandez_Interferencias_2025_oleo sobre lienzo_24x33cm_2.jpg" alt="Interferencias vista 3" loading="lazy">
-                                    <img src="interferencias/PalomaHernandez_Interferencias_2025_oleo sobre lienzo_24x33cm_3.jpg" alt="Interferencias vista 4" loading="lazy">
-                                    <img src="interferencias/PalomaHernandez_Interferencias_2025_oleo sobre lienzo_24x33cm_4.jpg" alt="Interferencias vista 5" loading="lazy">
-                                    <img src="interferencias/PalomaHernandez_Interferencias_2025_oleo sobre lienzo_24x33cm_5.jpg" alt="Interferencias vista 6" loading="lazy">
-                                    <img src="interferencias/PalomaHernandez_Interferencias_2025_oleo sobre lienzo_24x33cm_6.jpg" alt="Interferencias vista 7" loading="lazy">
-                                </div>
-                                <div class="gallery-controls">
-                                    <span onclick="slideGallery('interferencias-slides', -1)">prev</span>
-                                    <span onclick="slideGallery('interferencias-slides', 1)">next</span>
-                                </div>
-                            </div>
-                            <br><br>
-
-                            <div onclick="toggleGallery('topologia-wrapper')" class="gallery-title" data-bg="topologia del vinculo/PalomaHernandez_TopologiaDelVinculo_ceramica (1).jpg">topología del vínculo</div>
-                            <div id="topologia-wrapper" class="gallery-wrapper">
-                                <div class="project-info">2025, installation, variable dimensions</div>
-                                <div id="topologia-slides" class="gallery-slides">
-                                    <img src="topologia del vinculo/PalomaHernandez_TopologiaDelVinculo_ceramica (1).JPG" alt="Topología del vínculo vista 1" loading="lazy">
-                                    <img src="topologia del vinculo/PalomaHernandez_TopologiaDelVinculo_ceramica (2).JPG" alt="Topología del vínculo vista 2" loading="lazy">
-                                    <img src="topologia del vinculo/PalomaHernandez_TopologiaDelVinculo_ceramica (3).JPG" alt="Topología del vínculo vista 3" loading="lazy">
-                                    <img src="topologia del vinculo/PalomaHernandez_TopologiaDelVinculo_ceramica (4).JPG" alt="Topología del vínculo vista 4" loading="lazy">
-                                </div>
-                                <div class="gallery-controls">
-                                    <span onclick="slideGallery('topologia-slides', -1)">prev</span>
-                                    <span onclick="slideGallery('topologia-slides', 1)">next</span>
-                                </div>
-                            </div>
-                            <br><br>
-
-                            <div onclick="toggleGallery('mitosis-wrapper')" class="gallery-title" data-bg="Mitosis II/PalomaHernandez_Mitosis II.jpg">Mitosis II</div>
-                            <div id="mitosis-wrapper" class="gallery-wrapper">
-                                <div class="project-info">2025, cast brass</div>
-                                <div id="mitosis-slides" class="gallery-slides">
-                                    <img src="Mitosis II/PalomaHernandez_Mitosis II.jpg" alt="Mitosis II" loading="lazy">
-                                    <img src="Mitosis II/PalomaHernandez_Mitosis II_2.JPG" alt="Mitosis II" loading="lazy">
-                                    <img src="Mitosis II/PalomaHernandez_Mitosis II_3.JPG" alt="Mitosis II" loading="lazy">
-                                    <img src="Mitosis II/PalomaHernandez_Mitosis II_4.JPG" alt="Mitosis II" loading="lazy">
-                                    <img src="Mitosis II/PalomaHernandez_Mitosis II_5.JPG" alt="Mitosis II" loading="lazy">
-                                </div>
-                                <div class="gallery-controls">
-                                    <span onclick="slideGallery('mitosis-slides', -1)">prev</span>
-                                    <span onclick="slideGallery('mitosis-slides', 1)">next</span>
-                                </div>
-                            </div>
-
-                            <!-- Proyecto: more cast brass -->
-                            <br><br>
-                            <div onclick="toggleGallery('brass-wrapper')" class="gallery-title" data-bg="fundicion/PHS_GOTA.JPEG">more cast brass</div>
-                            <div id="brass-wrapper" class="gallery-wrapper">
-                                <div id="brass-slides" class="gallery-slides">
-                                    <img src="fundicion/PHS_gota.jpeg" alt="more cast brass gota">
-                                    <img src="fundicion/PHS_linea.jpeg" alt="more cast brass linea">
-                                </div>
-                                <div class="gallery-controls">
-                                    <span onclick="slideGallery('brass-slides', -1)">prev</span>
-                                    <span onclick="slideGallery('brass-slides', 1)">next</span>
-                                </div>
-                            </div>
-
-                            <!-- Proyecto: more paintings -->
-                            <br><br>
-                            <div onclick="toggleGallery('paintings-wrapper')" class="gallery-title" data-bg="pintura/PHS_anjie.jpg">more paintings</div>
-                            <div id="paintings-wrapper" class="gallery-wrapper">
-                                <div id="paintings-slides" class="gallery-slides">
-                                    <img src="pintura/PHS_serpiente.JPG" alt="PHS serpiente" loading="lazy">
-                                    <img src="pintura/PHS_vegetariana.jpg" alt="PHS vegetariana" loading="lazy">
-                                    <img src="pintura/PHS_mama.jpg" alt="PHS mama" loading="lazy">
-                                    <img src="pintura/PHS_mama_detalle.jpg" alt="PHS mama detalle" loading="lazy">
-                                    <img src="pintura/PHS_mama_detalle_2.jpg" alt="PHS mama detalle 2" loading="lazy">
-                                    <img src="pintura/PHS_anjie.jpg" alt="PHS anjie" loading="lazy">
-                                    <img src="pintura/PHS_anjie_detalle (2).jpg" alt="PHS anjie detalle 2" loading="lazy">
-                                    <img src="pintura/PHS_anjie_detalle.jpg" alt="PHS anjie detalle" loading="lazy">
-                                    <img src="pintura/PHS_mani.jpg" alt="PHS mani" loading="lazy">
-                                    <img src="pintura/PHS_mani_detalle.jpg" alt="PHS mani detalle" loading="lazy">
-                                    <img src="pintura/PHS_niña (2).jpg" alt="PHS niña 2" loading="lazy">
-                                    <img src="pintura/PHS_niña.jpg" alt="PHS niña" loading="lazy">
-                                    <img src="pintura/PHS_papa (2).jpg" alt="PHS papa 2" loading="lazy">
-                                    <img src="pintura/PHS_papa_detalle (2).jpg" alt="PHS papa detalle 2" loading="lazy">
-                                    <img src="pintura/PHS_papa_detalle.jpg" alt="PHS papa detalle" loading="lazy">
-                                    <img src="pintura/PHS_pareja (2).jpg" alt="PHS pareja 2" loading="lazy">
-                                    <img src="pintura/PHS_pareja.jpg" alt="PHS pareja" loading="lazy">
-                                    <img src="pintura/PHS_piel (2).jpg" alt="PHS piel 2" loading="lazy">
-                                    <img src="pintura/PHS_Piel.jpg" alt="PHS Piel" loading="lazy">
-                                </div>
-                                <div class="gallery-controls">
-                                    <span onclick="slideGallery('paintings-slides', -1)">prev</span>
-                                    <span onclick="slideGallery('paintings-slides', 1)">next</span>
-                                </div>
+                            <div class="gallery-controls">
+                                <span onclick="slideGallery('paintings-slides', -1)">prev</span> 
+                                <span onclick="slideGallery('paintings-slides', 1)">next</span>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- 4. PANEL DEL SPATIAL MODE -->
-                <div id="spatial-mode-container" class="content-panel" style="width: 100%;">
-                    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; border-bottom: 1px dashed rgba(11, 37, 69, 0.25); padding-bottom: 8px;">
-                        <div style="font-size: 11px; opacity: 0.8; font-style: italic;">
-                            <span onclick="toggleAmbientLight()" style="cursor: pointer; border-bottom: 1px dashed rgba(11, 37, 69, 0.4);">[ <span data-en="room light:" data-es="luz de sala:">room light:</span> <span id="amb-label">ON</span> ]</span>
-                            &nbsp;&nbsp;&nbsp;
-                            <span onclick="cycleSpotlightIntensity()" style="cursor: pointer; border-bottom: 1px dashed rgba(11, 37, 69, 0.4);">[ <span data-en="spotlight power:" data-es="potencia focos:">spotlight power:</span> <span id="spot-label">LOW</span> ]</span>
-                        </div>
-                        <div style="font-size: 11px; opacity: 0.8; font-style: italic;">
-                            <span onclick="clearSpatialRoom()" style="cursor: pointer; border-bottom: 1px dashed rgba(11, 37, 69, 0.4);" data-en="[ clear room ]" data-es="[ limpiar sala ]">[ clear room ]</span>
-                        </div>
+            </div>
+             <!-- 4. PANEL DEL SPATIAL MODE -->
+            <div id="spatial-mode-container" class="content-panel" style="width: 100%;">
+                
+                <!-- Menú Curatorial (Controles Arriba) -->
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; border-bottom: 1px solid rgba(11, 37, 69, 0.2); padding-bottom: 8px;">
+                    <div style="font-size: 11px; opacity: 0.8; font-style: italic;">
+                        <span onclick="toggleAmbientLight()" style="cursor: pointer; border-bottom: 1px dashed rgba(11, 37, 69, 0.4);">[ <span data-en="room light:" data-es="luz de sala:">room light:</span> <span id="amb-label">ON</span> ]</span>
+                        &nbsp;&nbsp;&nbsp;
+                        <span onclick="cycleSpotlightIntensity()" style="cursor: pointer; border-bottom: 1px dashed rgba(11, 37, 69, 0.4);">[ <span data-en="spotlight power:" data-es="potencia focos:">spotlight power:</span> <span id="spot-label">LOW</span> ]</span>
                     </div>
-
-                    <canvas id="spatial-canvas" style="width: 100%; height: 45vh; cursor: crosshair; background: #fafafa; transition: background-color 0.8s ease; display: block;"></canvas>
-
-                    <div style="opacity: 0.7; font-style: italic; text-align: right; margin-top: 15px; font-size: 11px; line-height: 1.5;">
-                        <span data-en="technical support for exhibition design, spatial layout, and art installation." data-es="asistencia técnica para diseño de exposiciones, planificación espacial e instalación de obras.">technical support for exhibition design, spatial layout, and art installation.</span><br>
-                        <span style="opacity: 0.6;" data-en="available for institutional and independent art spaces." data-es="disponible para espacios de arte institucionales e independientes.">available for institutional and independent art spaces.</span>
+                    <div style="font-size: 11px; opacity: 0.8; font-style: italic;">
+                        <span onclick="clearSpatialRoom()" style="cursor: pointer; border-bottom: 1px dashed rgba(11, 37, 69, 0.4);" data-en="[ clear room ]" data-es="[ limpiar sala ]">[ clear room ]</span>
                     </div>
                 </div>
+                
+                <!-- Lienzo en el Medio -->
+                <canvas id="spatial-canvas" style="width: 100%; height: 45vh; cursor: crosshair; background: #fafafa; transition: background-color 0.8s ease; display: block;"></canvas>
+                
+                <!-- Texto Profesional Honesto y Directo -->
+                <div style="opacity: 0.7; font-style: italic; text-align: right; margin-top: 15px; font-size: 11px; line-height: 1.5;">
+                    <span data-en="technical support for exhibition design, spatial layout, and art installation." data-es="asistencia técnica para diseño de exposiciones, planificación espacial e instalación de obras.">technical support for exhibition design, spatial layout, and art installation.</span><br>
+                    <span style="opacity: 0.6;" data-en="available for institutional and independent art spaces." data-es="disponible para espacios de arte institucionales e independientes.">available for institutional and independent art spaces.</span>
+                </div>
+                
             </div>
         </div>
     </div>
@@ -677,36 +688,35 @@
     <!-- Modal para leer los Textos -->
     <div id="text-modal" class="modal">
         <div class="close-btn" onclick="closeText()">close</div>
-        <div id="text-modal-content" class="text-modal-body"></div>
+        <div id="text-modal-content" class="text-modal-body">
+            <!-- El texto se cargará aquí dentro automáticamente -->
+        </div>
     </div>
-
+   
+</div>   <!-- Contenedor del fondo que cambia -->
     <script>
-        let currentLang = 'en';
-
+        // 1. Navegación del Menú
         function showPanel(panelId) {
             document.querySelectorAll('.content-panel').forEach(panel => {
                 panel.classList.remove('active');
             });
-            document.querySelectorAll('.nav-links a[data-panel]').forEach(link => {
-                link.classList.toggle('active', link.getAttribute('data-panel') === panelId);
-            });
-            const target = document.getElementById(panelId);
-            if (target) target.classList.add('active');
-            if (panelId !== 'cv') resetCvTimer();
+            document.getElementById(panelId).classList.add('active');
         }
 
+        // 2. Abrir/Cerrar galería vertical
         function toggleGallery(id) {
             const gallery = document.getElementById(id);
-            if (gallery) gallery.classList.toggle('open');
+            gallery.classList.toggle('open');
         }
 
+        // 3. Deslizar galería de imágenes
         function slideGallery(id, direction) {
             const container = document.getElementById(id);
-            if (!container) return;
             const moveAmount = container.clientWidth;
             container.scrollBy({ left: moveAmount * direction, behavior: 'smooth' });
         }
 
+        // 4. Lógica de Modal de Imágenes (Pantalla completa y teclado)
         let currentImages = [];
         let currentIndex = 0;
 
@@ -728,19 +738,22 @@
             document.getElementById('modal-img').src = currentImages[currentIndex].src;
         }
 
+        // 5. Lógica para abrir Textos
         function openText(id) {
-            const content = document.getElementById(id).innerHTML;
-            document.getElementById('text-modal-content').innerHTML = content;
-            document.getElementById('text-modal').classList.add('show');
+            const content = document.getElementById(id).innerHTML; 
+            document.getElementById('text-modal-content').innerHTML = content; 
+            document.getElementById('text-modal').classList.add('show'); 
         }
 
         function closeText() {
             document.getElementById('text-modal').classList.remove('show');
         }
 
+        // 6. Controles de teclado para ambas ventanas (Esc para cerrar)
         document.addEventListener('keydown', function(event) {
             const imageModal = document.getElementById('image-modal');
             const textModal = document.getElementById('text-modal');
+            
             if (imageModal && imageModal.classList.contains('show')) {
                 if (event.key === 'ArrowRight') changeModalImage(1);
                 if (event.key === 'ArrowLeft') changeModalImage(-1);
@@ -751,9 +764,9 @@
             }
         });
 
+        // 7. Motor de Hover y clics
         document.addEventListener('DOMContentLoaded', () => {
-            showPanel('cv');
-
+            // Clics en imágenes
             const galleries = document.querySelectorAll('.gallery-slides');
             galleries.forEach(gallery => {
                 const images = Array.from(gallery.querySelectorAll('img'));
@@ -764,12 +777,15 @@
                 });
             });
 
+            // Hover en títulos y textos (fondo dinámico)
             const bgHover = document.getElementById('bg-hover');
-            document.querySelectorAll('[data-bg]').forEach(el => {
+            const hoverElements = document.querySelectorAll('[data-bg]'); 
+            
+            hoverElements.forEach(el => {
                 el.addEventListener('mouseenter', function() {
                     const bgImage = this.getAttribute('data-bg');
                     bgHover.style.backgroundImage = `url('${bgImage}')`;
-                    bgHover.style.opacity = '0.3';
+                    bgHover.style.opacity = '0.3'; 
                 });
                 el.addEventListener('mouseleave', function() {
                     bgHover.style.opacity = '0';
@@ -780,8 +796,10 @@
     <script>
         const canvas = document.getElementById('net-art-canvas');
         const ctx = canvas.getContext('2d');
+
         let particlesArray;
 
+        // Ajustar tamaño del canvas
         function resizeCanvas() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
@@ -789,10 +807,24 @@
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
 
-        let mouse = { x: null, y: null, radius: 120 };
-        window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-        window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+        // Posición del ratón
+        let mouse = {
+            x: null,
+            y: null,
+            radius: 120
+        };
 
+        window.addEventListener('mousemove', function(event) {
+            mouse.x = event.clientX;
+            mouse.y = event.clientY;
+        });
+
+        window.addEventListener('mouseout', function() {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        // Clase para las partículas (nodos)
         class Particle {
             constructor() {
                 this.x = Math.random() * canvas.width;
@@ -801,12 +833,15 @@
                 this.vy = (Math.random() - 0.5) * 0.4;
                 this.size = 1.5;
             }
+
             update() {
                 this.x += this.vx;
                 this.y += this.vy;
+
                 if (this.x < 0 || this.x > canvas.width) this.vx = -this.vx;
                 if (this.y < 0 || this.y > canvas.height) this.vy = -this.vy;
             }
+
             draw() {
                 ctx.fillStyle = '#0b2545';
                 ctx.beginPath();
@@ -817,7 +852,7 @@
 
         function initParticles() {
             particlesArray = [];
-            const numberOfParticles = (canvas.width * canvas.height) / 18000;
+            let numberOfParticles = (canvas.width * canvas.height) / 18000;
             for (let i = 0; i < numberOfParticles; i++) {
                 particlesArray.push(new Particle());
             }
@@ -825,14 +860,19 @@
 
         function animate() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
+
             for (let i = 0; i < particlesArray.length; i++) {
                 particlesArray[i].update();
                 particlesArray[i].draw();
+
+                // Conectar partículas cercanas
                 for (let j = i + 1; j < particlesArray.length; j++) {
-                    const dx = particlesArray[i].x - particlesArray[j].x;
-                    const dy = particlesArray[i].y - particlesArray[j].y;
-                    const distance = Math.hypot(dx, dy);
+                    let dx = particlesArray[i].x - particlesArray[j].x;
+                    let dy = particlesArray[i].y - particlesArray[j].y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+
                     if (distance < 110) {
+                        // Esta era la línea que se había roto al copiar:
                         ctx.strokeStyle = `rgba(11, 37, 69, ${0.15 * (1 - distance / 110)})`;
                         ctx.lineWidth = 0.7;
                         ctx.beginPath();
@@ -841,9 +881,15 @@
                         ctx.stroke();
                     }
                 }
+
+                // Interacción sutil con el cursor
                 if (mouse.x != null && mouse.y != null) {
-                    const mDistance = Math.hypot(particlesArray[i].x - mouse.x, particlesArray[i].y - mouse.y);
+                    let mdx = particlesArray[i].x - mouse.x;
+                    let mdy = particlesArray[i].y - mouse.y;
+                    let mDistance = Math.sqrt(mdx * mdx + mdy * mdy);
+                    
                     if (mDistance < mouse.radius) {
+                        // Esta también se había roto:
                         ctx.strokeStyle = `rgba(11, 37, 69, ${0.25 * (1 - mDistance / mouse.radius)})`;
                         ctx.lineWidth = 0.7;
                         ctx.beginPath();
@@ -855,6 +901,7 @@
             }
             requestAnimationFrame(animate);
         }
+
         initParticles();
         animate();
     </script>
@@ -865,35 +912,45 @@
         let spotlights = [];
         let isDrawingThread = false;
         let startX, startY, currentX, currentY;
+        
+        // Variables globales para la luz que hacen funcionar los botones
         let ambientLightOn = true;
-        let spotIntensityLevel = 1;
+        let spotIntensityLevel = 1; // 1: LOW, 2: HIGH, 3: OFF
         const spotLabels = { 1: 'LOW', 2: 'HIGH', 3: 'OFF' };
 
         function toggleSpatialMode() {
             const btn = document.getElementById('install-btn');
             const container = document.getElementById('spatial-mode-container');
+            
             spatialModeActive = !spatialModeActive;
+
             if (spatialModeActive) {
-                btn.innerText = currentLang === 'es' ? '[ cerrar modo telar ]' : '[ close loom mode ]';
+                // Leer el idioma actual para el botón
+                const isEs = document.getElementById('btn-es').style.borderBottom !== 'none';
+                btn.innerText = isEs ? '[ cerrar modo espacial ]' : '[ close spatial mode ]';
                 btn.style.opacity = '1';
+                
                 document.querySelectorAll('.content-panel').forEach(p => p.classList.remove('active'));
                 container.classList.add('active');
-                resetCvTimer();
+                
                 setTimeout(initSpatialCanvas, 100);
             } else {
-                btn.innerText = currentLang === 'es' ? '[ modo telar ]' : '[ loom mode ]';
-                btn.style.opacity = '0.55';
+                const isEs = document.getElementById('btn-es').style.borderBottom !== 'none';
+                btn.innerText = isEs ? '[ modo espacial ]' : '[ spatial mode ]';
+                btn.style.opacity = '0.5';
                 showPanel('last-works');
             }
         }
 
+        // Función del botón Room Light
         function toggleAmbientLight() {
             ambientLightOn = !ambientLightOn;
             document.getElementById('amb-label').innerText = ambientLightOn ? 'ON' : 'DIMMED';
-            spatialCanvas.style.backgroundColor = ambientLightOn ? '#fafafa' : '#12161c';
+            spatialCanvas.style.backgroundColor = ambientLightOn ? '#fafafa' : '#12161c'; 
             drawRoom();
         }
 
+        // Función del botón Spotlight Power
         function cycleSpotlightIntensity() {
             spotIntensityLevel = spotIntensityLevel === 3 ? 1 : spotIntensityLevel + 1;
             document.getElementById('spot-label').innerText = spotLabels[spotIntensityLevel];
@@ -909,38 +966,53 @@
         function initSpatialCanvas() {
             spatialCanvas = document.getElementById('spatial-canvas');
             spatialCtx = spatialCanvas.getContext('2d');
-            spatialCanvas.style.touchAction = 'none';
+            
+            // Bloquear el scroll de la pantalla táctil mientras dibujas en el lienzo
+            spatialCanvas.style.touchAction = "none";
+            
             spatialCanvas.width = spatialCanvas.clientWidth;
             spatialCanvas.height = spatialCanvas.clientHeight;
+            
             drawRoom();
-
-            spatialCanvas.addEventListener('pointerdown', e => {
-                e.preventDefault();
+            
+            spatialCanvas.addEventListener('pointerdown', (e) => {
+                // Prevenir que el móvil intente hacer otras cosas
+                e.preventDefault(); 
+                
                 const rect = spatialCanvas.getBoundingClientRect();
                 const clickX = e.clientX - rect.left;
                 const clickY = e.clientY - rect.top;
+                
                 const w = spatialCanvas.width;
                 const h = spatialCanvas.height;
                 const bwY = h * 0.15;
-                const bwW = w * 0.8;
+                const bwW = w * 0.8; 
                 const bwX = w * 0.1;
+                
+                // Zona sensible para colocar focos en el techo
                 if (clickY <= bwY + 20 && clickX >= bwX && clickX <= bwX + bwW) {
                     spotlights.push({ x: clickX });
                     drawRoom();
                     return;
                 }
+                
                 isDrawingThread = true;
-                startX = currentX = clickX;
-                startY = currentY = clickY;
+                startX = clickX;
+                startY = clickY;
+                currentX = startX;
+                currentY = startY;
             });
-
-            spatialCanvas.addEventListener('pointermove', e => {
+            
+            spatialCanvas.addEventListener('pointermove', (e) => {
                 if (!isDrawingThread) return;
                 e.preventDefault();
+                
                 const rect = spatialCanvas.getBoundingClientRect();
                 currentX = e.clientX - rect.left;
                 currentY = e.clientY - rect.top;
+                
                 drawRoom();
+                
                 spatialCtx.beginPath();
                 spatialCtx.moveTo(startX, startY);
                 spatialCtx.lineTo(currentX, currentY);
@@ -948,40 +1020,53 @@
                 spatialCtx.lineWidth = 1;
                 spatialCtx.stroke();
             });
-
-            const finishThread = e => {
+            
+            spatialCanvas.addEventListener('pointerup', (e) => {
                 if (!isDrawingThread) return;
                 e.preventDefault();
                 isDrawingThread = false;
-                threads.push({ x1: startX, y1: startY, x2: currentX, y2: currentY });
+                threads.push({x1: startX, y1: startY, x2: currentX, y2: currentY});
                 drawRoom();
-            };
-            spatialCanvas.addEventListener('pointerup', finishThread);
-            spatialCanvas.addEventListener('pointerleave', finishThread);
+            });
+            
+            // Por si el dedo sale del lienzo mientras dibuja
+            spatialCanvas.addEventListener('pointerleave', (e) => {
+                if (!isDrawingThread) return;
+                isDrawingThread = false;
+                threads.push({x1: startX, y1: startY, x2: currentX, y2: currentY});
+                drawRoom();
+            });
         }
 
         function drawRoom() {
             if (!spatialCtx || !spatialCanvas) return;
             const w = spatialCanvas.width;
             const h = spatialCanvas.height;
+            
             spatialCtx.clearRect(0, 0, w, h);
-            const bwX = w * 0.1;
+            
+            const bwX = w * 0.1; 
             const bwY = h * 0.15;
-            const bwW = w * 0.8;
+            const bwW = w * 0.8; 
             const bwH = h * 0.7;
+            
             const lineColor = ambientLightOn ? 'rgba(11, 37, 69, 0.3)' : 'rgba(255, 255, 255, 0.15)';
             const threadColor = ambientLightOn ? 'rgba(180, 20, 20, 0.8)' : 'rgba(255, 50, 50, 0.95)';
-
+            
             if (spotIntensityLevel !== 3) {
                 spatialCtx.globalCompositeOperation = 'screen';
+                
                 spotlights.forEach(spot => {
                     spatialCtx.save();
-                    const lightPower = spotIntensityLevel === 1 ? 0.3 : 0.6;
+                    const lightPower = spotIntensityLevel === 1 ? 0.3 : 0.6; 
                     const gradient = spatialCtx.createRadialGradient(spot.x, bwY, 5, spot.x, bwY + bwH, bwW * 0.7);
-                    const lightColor = ambientLightOn ? '255, 245, 230' : '255, 220, 180';
+                    
+                    const lightColor = ambientLightOn ? '255, 245, 230' : '255, 220, 180'; 
+                    
                     gradient.addColorStop(0, `rgba(${lightColor}, ${lightPower + 0.2})`);
                     gradient.addColorStop(0.4, `rgba(${lightColor}, ${lightPower * 0.5})`);
                     gradient.addColorStop(1, `rgba(${lightColor}, 0)`);
+                    
                     spatialCtx.fillStyle = gradient;
                     spatialCtx.beginPath();
                     spatialCtx.moveTo(spot.x, bwY);
@@ -991,26 +1076,28 @@
                     spatialCtx.fill();
                     spatialCtx.restore();
                 });
-                spatialCtx.globalCompositeOperation = 'source-over';
+                spatialCtx.globalCompositeOperation = 'source-over'; 
             }
 
             spatialCtx.strokeStyle = lineColor;
             spatialCtx.lineWidth = 1;
             spatialCtx.beginPath();
+            
             spatialCtx.rect(bwX, bwY, bwW, bwH);
+            
             spatialCtx.moveTo(0, 0); spatialCtx.lineTo(bwX, bwY);
             spatialCtx.moveTo(w, 0); spatialCtx.lineTo(bwX + bwW, bwY);
             spatialCtx.moveTo(0, h); spatialCtx.lineTo(bwX, bwY + bwH);
             spatialCtx.moveTo(w, h); spatialCtx.lineTo(bwX + bwW, bwY + bwH);
             spatialCtx.stroke();
-
+            
             spotlights.forEach(spot => {
                 spatialCtx.fillStyle = ambientLightOn ? '#0b2545' : '#888';
-                spatialCtx.fillRect(spot.x - 4, bwY - 5, 8, 5);
+                spatialCtx.fillRect(spot.x - 4, bwY - 5, 8, 5); 
             });
 
             spatialCtx.strokeStyle = threadColor;
-            spatialCtx.lineWidth = ambientLightOn ? 1 : 1.5;
+            spatialCtx.lineWidth = ambientLightOn ? 1 : 1.5; 
             threads.forEach(t => {
                 spatialCtx.beginPath();
                 spatialCtx.moveTo(t.x1, t.y1);
@@ -1020,58 +1107,79 @@
         }
     </script>
     <script>
+        // 1. MOTOR BILINGÜE SUTIL Y PORTAPAPELES (Corregido)
+        let currentLang = 'en'; // Definimos el inglés como base al cargar
+
         function setLang(lang) {
-            currentLang = lang;
+            currentLang = lang; // Actualizamos la memoria de la web
+            
+            // Estilo sutil de los botones
             document.getElementById('btn-en').style.borderBottom = lang === 'en' ? '1px solid #0b2545' : 'none';
             document.getElementById('btn-es').style.borderBottom = lang === 'es' ? '1px solid #0b2545' : 'none';
+            
+            // Traducir textos
             document.querySelectorAll(`[data-${lang}]`).forEach(el => {
                 el.innerHTML = el.getAttribute(`data-${lang}`);
             });
+            
+            // Traducir el botón del modo espacial si el panel está abierto
             const installBtn = document.getElementById('install-btn');
             if (spatialModeActive) {
-                installBtn.innerText = lang === 'en' ? '[ close loom mode ]' : '[ cerrar modo telar ]';
+                installBtn.innerText = lang === 'en' ? '[ close spatial mode ]' : '[ cerrar modo espacial ]';
             }
         }
 
+        // 2. COPIADO AL PORTAPAPELES (UX Profesional y Bilingüe)
         function copyEmail(elementId) {
-            navigator.clipboard?.writeText('unpocoarte@gmail.com').catch(() => {});
+            navigator.clipboard.writeText("unpocoarte@gmail.com");
             const btn = document.getElementById(elementId);
+            
             const originalText = btn.innerHTML;
-            btn.innerText = currentLang === 'es' ? '¡correo copiado!' : 'email copied!';
-            btn.style.opacity = '0.5';
-            setTimeout(() => {
+            
+            // Ahora sí, usa el idioma exacto para el mensaje temporal
+            btn.innerText = currentLang === 'es' ? "¡correo copiado!" : "email copied!";
+            btn.style.opacity = "0.5";
+            
+            setTimeout(() => { 
                 btn.innerHTML = originalText;
-                btn.style.opacity = '1';
+                btn.style.opacity = "1";
             }, 2500);
         }
     </script>
     <script>
+        // MOTOR DEL MINIJUEGO DE LA TORRE (Lógica de Construcción hacia Arriba)
         let towerCanvas, twrCtx;
         let towerBlocks = [];
         let movingBlock;
         let towerSpeed = 2.5;
-        let towerState = 'play';
+        let towerState = 'play'; 
         let animationId = null;
-        let currentLevelY = 280;
+        let currentLevelY = 280; // Controla la altura del bloque que se mueve
 
         function initTowerGame() {
             towerCanvas = document.getElementById('tower-canvas');
             if (!towerCanvas) return;
             twrCtx = towerCanvas.getContext('2d');
+            
             const dpr = window.devicePixelRatio || 1;
             towerCanvas.width = 260 * dpr;
             towerCanvas.height = 320 * dpr;
             twrCtx.scale(dpr, dpr);
             towerCanvas.style.width = '260px';
             towerCanvas.style.height = '320px';
+
             resetTower();
             towerCanvas.addEventListener('pointerdown', handleTowerClick);
-            if (!animationId) updateTower();
+            
+            if (!animationId) {
+                updateTower();
+            }
         }
 
         function resetTower() {
-            towerBlocks = [{ x: 60, y: 300, w: 140, h: 20 }];
-            currentLevelY = 280;
+            // Base fija abajo del todo (y: 300)
+            towerBlocks = [{ x: 60, y: 300, w: 140, h: 20 }]; 
+            currentLevelY = 280; // Siguiente nivel encima de la base
             movingBlock = { x: 0, y: currentLevelY, w: 140, h: 20, dir: 1 };
             towerSpeed = 2.5;
             towerState = 'play';
@@ -1079,67 +1187,114 @@
 
         function handleTowerClick(e) {
             e.preventDefault();
-            if (towerState === 'over') { resetTower(); return; }
+            
+            if (towerState === 'over') {
+                resetTower();
+                return;
+            }
+            
             if (towerState === 'play') {
-                const topBlock = towerBlocks[towerBlocks.length - 1];
-                if (Math.abs(movingBlock.x - topBlock.x) <= 6) movingBlock.x = topBlock.x;
-                const overlapStart = Math.max(movingBlock.x, topBlock.x);
-                const overlapEnd = Math.min(movingBlock.x + movingBlock.w, topBlock.x + topBlock.w);
-                const overlap = overlapEnd - overlapStart;
+                let topBlock = towerBlocks[towerBlocks.length - 1];
+                
+                // Efecto Imán (Tolerancia de 6px)
+                let diff = Math.abs(movingBlock.x - topBlock.x);
+                if (diff <= 6) {
+                    movingBlock.x = topBlock.x;
+                }
+
+                let overlapStart = Math.max(movingBlock.x, topBlock.x);
+                let overlapEnd = Math.min(movingBlock.x + movingBlock.w, topBlock.x + topBlock.w);
+                let overlap = overlapEnd - overlapStart;
+
                 if (overlap > 0) {
+                    // Encajado: Añadir a la torre en su nivel actual
                     towerBlocks.push({ x: overlapStart, y: currentLevelY, w: overlap, h: 20 });
+                    
+                    // Subir un piso para el próximo bloque
                     currentLevelY -= 20;
+
+                    // Si estamos llegando al techo (y < 100), bajamos todos los bloques
                     if (currentLevelY < 100) {
-                        towerBlocks.forEach(b => b.y += 20);
-                        currentLevelY += 20;
+                        towerBlocks.forEach(b => b.y += 20); // Bajar la torre construida
+                        currentLevelY += 20; // Mantener la grúa en su sitio
                     }
-                    const dir = Math.random() > 0.5 ? 1 : -1;
-                    movingBlock = { x: dir === 1 ? 0 : 260 - overlap, y: currentLevelY, w: overlap, h: 20, dir };
-                    towerSpeed += 0.2;
+
+                    // Preparar el siguiente bloque
+                    movingBlock = {
+                        x: 0,
+                        y: currentLevelY,
+                        w: overlap,
+                        h: 20,
+                        dir: Math.random() > 0.5 ? 1 : -1
+                    };
+                    movingBlock.x = movingBlock.dir === 1 ? 0 : 260 - movingBlock.w;
+                    
+                    towerSpeed += 0.2; 
                 } else {
-                    towerState = 'over';
+                    towerState = 'over'; // Colapso
                 }
             }
         }
 
         function updateTower() {
             const panel = document.getElementById('projects');
+            
             if (!panel || !panel.classList.contains('active')) {
                 animationId = requestAnimationFrame(updateTower);
                 return;
             }
+
             twrCtx.clearRect(0, 0, 260, 320);
+
             if (towerState === 'play') {
                 movingBlock.x += towerSpeed * movingBlock.dir;
-                if (movingBlock.x <= 0 || movingBlock.x + movingBlock.w >= 260) movingBlock.dir *= -1;
+                if (movingBlock.x <= 0 || movingBlock.x + movingBlock.w >= 260) {
+                    movingBlock.dir *= -1; 
+                }
             }
+
             twrCtx.fillStyle = '#0b2545';
             twrCtx.strokeStyle = '#fafafa';
             twrCtx.lineWidth = 1;
-            towerBlocks.forEach(b => { twrCtx.fillRect(b.x, b.y, b.w, b.h); twrCtx.strokeRect(b.x, b.y, b.w, b.h); });
+
+            // Dibujar la torre asentada
+            towerBlocks.forEach(b => {
+                twrCtx.fillRect(b.x, b.y, b.w, b.h);
+                twrCtx.strokeRect(b.x, b.y, b.w, b.h);
+            });
+
+            // Dibujar el bloque nuevo que se mueve en el aire
             if (towerState === 'play') {
                 twrCtx.fillRect(movingBlock.x, movingBlock.y, movingBlock.w, movingBlock.h);
                 twrCtx.strokeRect(movingBlock.x, movingBlock.y, movingBlock.w, movingBlock.h);
             } else if (towerState === 'over') {
                 twrCtx.fillStyle = 'rgba(11, 37, 69, 0.7)';
-                twrCtx.font = 'italic 13px Arial';
-                twrCtx.textAlign = 'center';
-                twrCtx.fillText(currentLang === 'es' ? 'colapso. clic para reiniciar.' : 'collapsed. click to retry.', 130, 150);
+                twrCtx.font = "italic 13px Arial";
+                twrCtx.textAlign = "center";
+                
+                const isEs = typeof currentLang !== 'undefined' && currentLang === 'es';
+                twrCtx.fillText(isEs ? "colapso. clic para reiniciar." : "collapsed. click to retry.", 130, 150);
             }
+
             animationId = requestAnimationFrame(updateTower);
         }
 
+        // Arrancar
         document.addEventListener('DOMContentLoaded', initTowerGame);
         if (document.readyState === 'complete' || document.readyState === 'interactive') {
             setTimeout(initTowerGame, 100);
         }
     </script>
     <script>
+        let cvTimer = null;
         let cvSecondsElapsed = 0;
 
+        // Monitor en segundo plano que comprueba cada segundo si estás viendo el CV
         setInterval(() => {
             const cvPanel = document.getElementById('cv');
+            // Comprobamos si el panel de CV tiene la clase 'active' que usa tu web
             if (cvPanel && cvPanel.classList.contains('active')) {
+                // Si el banner ya está visible, no sumamos más
                 const banner = document.getElementById('cv-timeout-banner');
                 if (banner && banner.style.display !== 'flex') {
                     cvSecondsElapsed++;
@@ -1148,6 +1303,7 @@
                     }
                 }
             } else {
+                // Si sales del CV, reiniciamos el contador de inmediato
                 resetCvTimer();
             }
         }, 1000);
@@ -1167,11 +1323,16 @@
         function triggerCvFadeOut() {
             const container = document.getElementById('cv-container');
             const banner = document.getElementById('cv-timeout-banner');
+            
             if (!container || !banner) return;
 
+            // 1. Desvanecer el CV original
             container.style.opacity = '0';
+            
             setTimeout(() => {
                 container.style.display = 'none';
+                
+                // 2. Mostrar y hacer aparecer el cartel en su lugar exacto
                 banner.style.display = 'flex';
                 setTimeout(() => {
                     banner.style.opacity = '1';
